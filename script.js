@@ -52,29 +52,32 @@ function saveFavorite(elementId) {
     }
   }
   
-  function displayFavorites() {
-    const container = document.getElementById("favoritesList");
-    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+function displayFavorites() {
+  const container = document.getElementById("favoritesList");
   
-    if (favorites.length === 0) {
-      container.innerHTML = "<p class='text-center'>No favorites yet.</p>";
-      return;
-    }
+  container.innerHTML = "";
+
+  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+  if (favorites.length === 0) {
+    container.innerHTML = "<p class='text-center'>No favorites yet.</p>";
+    return;
+  }
   
-    container.innerHTML = "";
-  
-    favorites.forEach((fact, index) => {
-      container.innerHTML += `
-        <div class="col-md-4 mb-3">
-          <div class="card p-3 shadow">
-            <p>${fact}</p>
-            <button class="btn btn-danger" onclick="removeFavorite(${index})">
-              Remove ❌
-            </button>
-          </div>
+  let reversedFavorites = [...favorites].reverse();
+
+  reversedFavorites.forEach((fact, index) => {
+    container.innerHTML += `
+      <div class="col-md-4 mb-3">
+        <div class="card p-3 shadow">
+          <p>${fact}</p>
+          <button class="btn btn-danger" onclick="removeFavorite(${favorites.length - 1 - index})">
+            Remove
+          </button>
         </div>
-      `;
-    });
+      </div>
+    `;
+  });
   }
   
   function removeFavorite(index) {
